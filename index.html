@@ -1,0 +1,92 @@
+<!DOCTYPE html> 
+<html lang="pt-BR"> 
+  <head> 
+    <meta charset="UTF-8"> 
+    <title>Quiz de Autoconhecimento</title> 
+    <style> 
+      body { font-family: Arial, sans-serif; background: #fdf6f9; color: #333; } 
+      .container { max-width: 700px; margin: auto; padding: 20px; } 
+      h1 { text-align: center; color: #7b3fe4; } 
+      .question { margin: 20px 0; font-weight: bold; } 
+      .options button {
+        display: block; margin: 8px 0; padding: 10px; 
+        border: 1px solid #ccc; border-radius: 8px; 
+        background: #fff; cursor: pointer; 
+      } 
+      .options button:hover { background: #f0e9ff; } 
+      #result { margin-top: 30px; padding: 20px; background: #fff; border-radius: 10px; } 
+    </style> 
+  </head> 
+  <body> 
+    <div class="container"> 
+      <h1>Quiz de Autoconhecimento</h1> 
+      <div id="quiz"></div> 
+      <div id="result"></div> 
+    </div> 
+    
+    <script> 
+      const questions = [ 
+        "1. Quando surge um desafio inesperado, qual é a primeira reação?", 
+        "2. O que mais motiva no dia a dia?", 
+        "3. Como costuma lidar com críticas?", 
+        "4. Qual dessas palavras melhor descreve a personalidade?", 
+        "5. O que traz mais satisfação pessoal?", 
+        "6. Como reage a mudanças na rotina?", 
+        "7. Qual é o maior medo?", 
+        "8. O que mais valoriza em um relacionamento?", 
+        "9. Quando precisa tomar uma decisão importante, o que pesa mais?", 
+        "10. Como costuma recarregar as energias?" 
+      ]; 
+      
+      const options = [ 
+        ["a) Ficar ansioso(a)...", "b) Procurar soluções práticas", "c) Pedir ajuda", "d) Ignorar por um tempo"], 
+        ["a) Reconhecimento", "b) Aprender coisas novas", "c) Ajudar pessoas", "d) Alcançar metas"], 
+        ["a) Fica magoado(a)", "b) Analisa e melhora", "c) Desconsidera", "d) Fica na defensiva"], 
+        ["a) Determinado(a)", "b) Sensível", "c) Criativo(a)", "d) Prático(a)"], 
+        ["a) Cumprir tarefa difícil", "b) Inspirar pessoas", "c) Tranquilidade/reflexão", "d) Trabalho em equipe"], 
+        ["a) Desconfortável", "b) Oportunidade de crescimento", "c) Aceita com resistência", "d) Adapta-se rápido"], 
+        ["a) Fracassar", "b) Ser rejeitado(a)", "c) Perder o controle", "d) Não ser compreendido(a)"], ["a) Lealdade", "b) Comunicação", "c) Respeito", "d) Empatia"], 
+        ["a) Lógica e fatos", "b) Intuição", "c) Opinião de próximos", "d) Impacto a longo prazo"], ["a) Tempo sozinho", "b) Amigos", "c) Criatividade", "d) Atividade física"] 
+      ]; 
+      const results = { 
+        A: "Perfil racional e determinado. Valoriza resultados e estabilidade, mas pode precisar equilibrar razão e emoção.", 
+        B: "Perfil intuitivo e curioso. Gosta de aprender e explorar novas ideias, buscando constantemente evolução pessoal.", 
+        C: "Perfil empático e colaborativo. Encontra sentido nas conexões humanas e no apoio mútuo.", D: "Perfil adaptável e prático. Enfrenta desafios com flexibilidade e foco em soluções." 
+      }; 
+      let answers = []; 
+      
+      function renderQuiz() { 
+        const quizDiv = document.getElementById("quiz"); 
+        quizDiv.innerHTML = ""; 
+        questions.forEach((q, i) => { 
+          const qDiv = document.createElement("div"); 
+          qDiv.className = "question"; 
+          qDiv.innerHTML = q; 
+          const optDiv = document.createElement("div"); 
+          optDiv.className = "options"; 
+          options[i].forEach((opt, j) => { 
+            const btn = document.createElement("button"); 
+            btn.textContent = opt; 
+            btn.onclick = () => { answers[i] = ["A","B","C","D"][j]; checkFinish(); }; 
+            optDiv.appendChild(btn); 
+          }); 
+          quizDiv.appendChild(qDiv); 
+          quizDiv.appendChild(optDiv); 
+        }); 
+      } 
+      
+      function checkFinish() { 
+        if (answers.length === questions.length && !answers.includes(undefined)) { 
+          showResult(); 
+        } 
+      } 
+      function showResult() { 
+        const counts = {A:0,B:0,C:0,D:0}; 
+        answers.forEach(ans => counts[ans]++); 
+        let majority = Object.keys(counts).reduce((a,b)=> counts[a]>counts[b]?a:b); 
+        document.getElementById("result").innerHTML = `<h2>Seu resultado:</h2><p>${results[majority]}</p>`; 
+      } 
+      renderQuiz(); 
+    </script> 
+  </body> 
+</html>
